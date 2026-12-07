@@ -1,0 +1,232 @@
+sss...FF.FFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+_____________________ test_foreign_account_is_not_visible ______________________
+
+client = <starlette.testclient.TestClient object at 0x7feb36b59e00>
+
+    def test_foreign_account_is_not_visible(client: TestClient) -> None:
+        """TODO EXAMEN 1: inicialmente falla porque falta aislamiento por empresa."""
+        payload = graphql(
+            client,
+            "admin-empresa-a",
+            SERIES,
+            {
+                "accountId": "account-b-private",
+                "fromDate": "2026-11-01",
+                "toDate": "2026-11-07",
+            },
+        )
+>       assert_account_is_hidden(payload, "Cuenta privada", "7500.00", "company-b")
+
+tests/test_visible.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'data': {'accountFinancialSeries': {'openingBalance': '5000.00', 'closingBalance': '7500.00', 'points': [{'date': '2026-11-02', 'totalIncome': '2500.00', 'totalExpense': '0.00', 'net': '2500.00', ...}]}}}
+secret_values = ('Cuenta privada', '7500.00', 'company-b')
+
+    def assert_account_is_hidden(payload: dict, *secret_values: str) -> None:
+        raw = json.dumps(payload, ensure_ascii=False)
+>       assert payload["data"] is None
+E       AssertionError: assert {'accountFinancialSeries': {'openingBalance': '5000.00', 'closingBalance': '7500.00', 'points': [{'date': '2026-11-02', 'totalIncome': '2500.00', 'totalExpense': '0.00', 'net': '2500.00', ...}]}} is None
+
+tests/test_visible.py:89: AssertionError
+____________________ test_inactive_account_is_not_available ____________________
+
+client = <starlette.testclient.TestClient object at 0x7feb3683a2c0>
+
+    def test_inactive_account_is_not_available(client: TestClient) -> None:
+        """TODO EXAMEN 1: una cuenta inactiva tampoco debe revelar información."""
+        payload = graphql(
+            client,
+            "admin-empresa-a",
+            SERIES,
+            {
+                "accountId": "account-a-closed",
+                "fromDate": "2026-11-01",
+                "toDate": "2026-11-07",
+            },
+        )
+>       assert_account_is_hidden(payload, "Cuenta cerrada", "300.00")
+
+tests/test_visible.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'data': {'accountFinancialSeries': {'openingBalance': '300.00', 'closingBalance': '300.00', 'points': []}}}
+secret_values = ('Cuenta cerrada', '300.00')
+
+    def assert_account_is_hidden(payload: dict, *secret_values: str) -> None:
+        raw = json.dumps(payload, ensure_ascii=False)
+>       assert payload["data"] is None
+E       AssertionError: assert {'accountFinancialSeries': {'openingBalance': '300.00', 'closingBalance': '300.00', 'points': []}} is None
+
+tests/test_visible.py:89: AssertionError
+__________________ test_series_preserves_financial_invariants __________________
+
+client = <starlette.testclient.TestClient object at 0x7feb35f68490>
+
+    def test_series_preserves_financial_invariants(client: TestClient) -> None:
+        """TODO EXAMEN 2: inicialmente falla por tres defectos en la serie."""
+        payload = graphql(
+            client,
+            "admin-empresa-a",
+            SERIES,
+            {
+                "accountId": "account-a-bank",
+                "fromDate": "2026-11-01",
+                "toDate": "2026-11-07",
+            },
+        )
+        assert "errors" not in payload
+        series = payload["data"]["accountFinancialSeries"]
+    
+>       assert series["openingBalance"] == "1200.00"
+E       AssertionError: assert '1000.00' == '1200.00'
+E         
+E         - 1200.00
+E         ?  ^
+E         + 1000.00
+E         ?  ^
+
+tests/test_visible.py:157: AssertionError
+______________ test_partial_period_uses_prior_active_transactions ______________
+
+client = <starlette.testclient.TestClient object at 0x7feb35f69e10>
+
+    def test_partial_period_uses_prior_active_transactions(client: TestClient) -> None:
+        """TODO EXAMEN 2: el saldo inicial cambia cuando el período empieza después."""
+        payload = graphql(
+            client,
+            "admin-empresa-a",
+            SERIES,
+            {
+                "accountId": "account-a-bank",
+                "fromDate": "2026-11-04",
+                "toDate": "2026-11-05",
+            },
+        )
+        assert "errors" not in payload
+        series = payload["data"]["accountFinancialSeries"]
+>       assert series["openingBalance"] == "1400.00"
+E       AssertionError: assert '1000.00' == '1400.00'
+E         
+E         - 1400.00
+E         ?  ^
+E         + 1000.00
+E         ?  ^
+
+tests/test_visible.py:194: AssertionError
+_____________________ test_cash_account_can_close_negative _____________________
+
+client = <starlette.testclient.TestClient object at 0x7feb35f6af10>
+
+    def test_cash_account_can_close_negative(client: TestClient) -> None:
+        """TODO EXAMEN 2: Caja conserva sus días vacíos y su saldo negativo."""
+        payload = graphql(
+            client,
+            "admin-empresa-a",
+            SERIES,
+            {
+                "accountId": "account-a-cash",
+                "fromDate": "2026-11-01",
+                "toDate": "2026-11-07",
+            },
+        )
+        assert "errors" not in payload
+        series = payload["data"]["accountFinancialSeries"]
+        assert series["openingBalance"] == "100.00"
+        assert series["closingBalance"] == "-50.00"
+>       assert len(series["points"]) == 7
+E       AssertionError: assert 1 == 7
+E        +  where 1 = len([{'date': '2026-11-02', 'totalIncome': '0.00', 'totalExpense': '150.00', 'net': '-150.00', ...}])
+
+tests/test_visible.py:218: AssertionError
+____________________ test_savings_account_returns_zero_days ____________________
+
+client = <starlette.testclient.TestClient object at 0x7feb36807790>
+
+    def test_savings_account_returns_zero_days(client: TestClient) -> None:
+        """TODO EXAMEN 2: una cuenta sin movimientos conserva todos los días."""
+        payload = graphql(
+            client,
+            "admin-empresa-a",
+            SERIES,
+            {
+                "accountId": "account-a-savings",
+                "fromDate": "2026-11-01",
+                "toDate": "2026-11-07",
+            },
+        )
+        assert "errors" not in payload
+        series = payload["data"]["accountFinancialSeries"]
+        assert series["openingBalance"] == "0.00"
+        assert series["closingBalance"] == "0.00"
+>       assert len(series["points"]) == 7
+E       assert 0 == 7
+E        +  where 0 = len([])
+
+tests/test_visible.py:246: AssertionError
+___________ test_repeating_the_same_key_returns_the_same_transaction ___________
+
+client = <starlette.testclient.TestClient object at 0x7feb36807ac0>
+
+    def test_repeating_the_same_key_returns_the_same_transaction(
+        client: TestClient,
+    ) -> None:
+        """TODO EXAMEN 3: inicialmente falla porque cada envío inserta otra fila."""
+        variables = {"input": transaction_input()}
+        first = graphql(client, "admin-empresa-a", CREATE, variables)
+        second = graphql(client, "admin-empresa-a", CREATE, variables)
+    
+        assert "errors" not in first
+        assert "errors" not in second
+>       assert (
+            first["data"]["createTransaction"]["id"]
+            == second["data"]["createTransaction"]["id"]
+        )
+E       AssertionError: assert 'tx-100' == 'tx-101'
+E         
+E         - tx-101
+E         ?      ^
+E         + tx-100
+E         ?      ^
+
+tests/test_visible.py:260: AssertionError
+______________ test_reusing_a_key_with_different_data_is_rejected ______________
+
+client = <starlette.testclient.TestClient object at 0x7feb36807ce0>
+
+    def test_reusing_a_key_with_different_data_is_rejected(client: TestClient) -> None:
+        """TODO EXAMEN 3: una llave no puede representar dos operaciones."""
+        graphql(
+            client,
+            "admin-empresa-a",
+            CREATE,
+            {"input": transaction_input(key="same-key", amount="25.00")},
+        )
+        second = graphql(
+            client,
+            "admin-empresa-a",
+            CREATE,
+            {"input": transaction_input(key="same-key", amount="26.00")},
+        )
+    
+>       assert second["data"] is None
+E       AssertionError: assert {'createTransaction': {'id': 'tx-101', 'amount': '26.00', 'idempotencyKey': 'same-key'}} is None
+
+tests/test_visible.py:282: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/venus/UNI/Fundamentos-Arcquitectura/PROYECTO/proyecto-base/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_visible.py::test_foreign_account_is_not_visible - Assertion...
+FAILED tests/test_visible.py::test_inactive_account_is_not_available - Assert...
+FAILED tests/test_visible.py::test_series_preserves_financial_invariants - As...
+FAILED tests/test_visible.py::test_partial_period_uses_prior_active_transactions
+FAILED tests/test_visible.py::test_cash_account_can_close_negative - Assertio...
+FAILED tests/test_visible.py::test_savings_account_returns_zero_days - assert...
+FAILED tests/test_visible.py::test_repeating_the_same_key_returns_the_same_transaction
+FAILED tests/test_visible.py::test_reusing_a_key_with_different_data_is_rejected
+8 failed, 4 passed, 3 skipped, 1 warning in 0.14s
