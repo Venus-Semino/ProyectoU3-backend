@@ -125,8 +125,8 @@ async function loadAccounts() {
 }
 
 async function loadSeries() {
-  const requestId = ++latestRequest;
   if (!elements.account.value) return;
+  const requestId = ++latestRequest;
   const requestedAccount = elements.account.value;
   const requestedFrom = elements.fromDate.value;
   const requestedTo = elements.toDate.value;
