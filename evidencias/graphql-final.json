@@ -1,0 +1,430 @@
+{
+  "banco": {
+    "data": {
+      "accountFinancialSeries": {
+        "openingBalance": "1200.00",
+        "closingBalance": "1450.00",
+        "points": [
+          {
+            "date": "2026-11-01",
+            "totalIncome": "300.00",
+            "totalExpense": "0.00",
+            "net": "300.00",
+            "balance": "1500.00"
+          },
+          {
+            "date": "2026-11-02",
+            "totalIncome": "0.00",
+            "totalExpense": "100.00",
+            "net": "-100.00",
+            "balance": "1400.00"
+          },
+          {
+            "date": "2026-11-03",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "1400.00"
+          },
+          {
+            "date": "2026-11-04",
+            "totalIncome": "50.00",
+            "totalExpense": "0.00",
+            "net": "50.00",
+            "balance": "1450.00"
+          },
+          {
+            "date": "2026-11-05",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "1450.00"
+          },
+          {
+            "date": "2026-11-06",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "1450.00"
+          },
+          {
+            "date": "2026-11-07",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "1450.00"
+          }
+        ]
+      }
+    }
+  },
+  "banco_parcial": {
+    "data": {
+      "accountFinancialSeries": {
+        "openingBalance": "1400.00",
+        "closingBalance": "1450.00",
+        "points": [
+          {
+            "date": "2026-11-04",
+            "totalIncome": "50.00",
+            "totalExpense": "0.00",
+            "net": "50.00",
+            "balance": "1450.00"
+          },
+          {
+            "date": "2026-11-05",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "1450.00"
+          },
+          {
+            "date": "2026-11-06",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "1450.00"
+          },
+          {
+            "date": "2026-11-07",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "1450.00"
+          }
+        ]
+      }
+    }
+  },
+  "caja": {
+    "data": {
+      "accountFinancialSeries": {
+        "openingBalance": "100.00",
+        "closingBalance": "-50.00",
+        "points": [
+          {
+            "date": "2026-11-01",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "100.00"
+          },
+          {
+            "date": "2026-11-02",
+            "totalIncome": "0.00",
+            "totalExpense": "150.00",
+            "net": "-150.00",
+            "balance": "-50.00"
+          },
+          {
+            "date": "2026-11-03",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "-50.00"
+          },
+          {
+            "date": "2026-11-04",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "-50.00"
+          },
+          {
+            "date": "2026-11-05",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "-50.00"
+          },
+          {
+            "date": "2026-11-06",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "-50.00"
+          },
+          {
+            "date": "2026-11-07",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "-50.00"
+          }
+        ]
+      }
+    }
+  },
+  "ahorro": {
+    "data": {
+      "accountFinancialSeries": {
+        "openingBalance": "0.00",
+        "closingBalance": "0.00",
+        "points": [
+          {
+            "date": "2026-11-01",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "0.00"
+          },
+          {
+            "date": "2026-11-02",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "0.00"
+          },
+          {
+            "date": "2026-11-03",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "0.00"
+          },
+          {
+            "date": "2026-11-04",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "0.00"
+          },
+          {
+            "date": "2026-11-05",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "0.00"
+          },
+          {
+            "date": "2026-11-06",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "0.00"
+          },
+          {
+            "date": "2026-11-07",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "0.00"
+          }
+        ]
+      }
+    }
+  },
+  "propietaria_b": {
+    "data": {
+      "accountFinancialSeries": {
+        "openingBalance": "5000.00",
+        "closingBalance": "7500.00",
+        "points": [
+          {
+            "date": "2026-11-01",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "5000.00"
+          },
+          {
+            "date": "2026-11-02",
+            "totalIncome": "2500.00",
+            "totalExpense": "0.00",
+            "net": "2500.00",
+            "balance": "7500.00"
+          },
+          {
+            "date": "2026-11-03",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "7500.00"
+          },
+          {
+            "date": "2026-11-04",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "7500.00"
+          },
+          {
+            "date": "2026-11-05",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "7500.00"
+          },
+          {
+            "date": "2026-11-06",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "7500.00"
+          },
+          {
+            "date": "2026-11-07",
+            "totalIncome": "0.00",
+            "totalExpense": "0.00",
+            "net": "0.00",
+            "balance": "7500.00"
+          }
+        ]
+      }
+    }
+  },
+  "consulta_ajena": {
+    "data": null,
+    "errors": [
+      {
+        "message": "Cuenta no disponible",
+        "locations": [
+          {
+            "line": 3,
+            "column": 3
+          }
+        ],
+        "path": [
+          "accountFinancialSeries"
+        ]
+      }
+    ]
+  },
+  "cuenta_cerrada": {
+    "data": null,
+    "errors": [
+      {
+        "message": "Cuenta no disponible",
+        "locations": [
+          {
+            "line": 3,
+            "column": 3
+          }
+        ],
+        "path": [
+          "accountFinancialSeries"
+        ]
+      }
+    ]
+  },
+  "sin_permisos": {
+    "data": null,
+    "errors": [
+      {
+        "message": "Permiso insuficiente",
+        "locations": [
+          {
+            "line": 3,
+            "column": 3
+          }
+        ],
+        "path": [
+          "accountFinancialSeries"
+        ]
+      }
+    ]
+  },
+  "token_invalido": {
+    "data": null,
+    "errors": [
+      {
+        "message": "No autorizado",
+        "locations": [
+          {
+            "line": 3,
+            "column": 3
+          }
+        ],
+        "path": [
+          "accountFinancialSeries"
+        ]
+      }
+    ]
+  },
+  "token_ausente": {
+    "data": null,
+    "errors": [
+      {
+        "message": "No autorizado",
+        "locations": [
+          {
+            "line": 3,
+            "column": 3
+          }
+        ],
+        "path": [
+          "accountFinancialSeries"
+        ]
+      }
+    ]
+  },
+  "primer_envio": {
+    "data": {
+      "createTransaction": {
+        "id": "tx-100",
+        "amount": "100.00",
+        "idempotencyKey": "evidencia-final"
+      }
+    }
+  },
+  "reintento_equivalente": {
+    "data": {
+      "createTransaction": {
+        "id": "tx-100",
+        "amount": "100.00",
+        "idempotencyKey": "evidencia-final"
+      }
+    }
+  },
+  "conflicto": {
+    "data": null,
+    "errors": [
+      {
+        "message": "La llave ya se utilizó con otros datos",
+        "locations": [
+          {
+            "line": 3,
+            "column": 3
+          }
+        ],
+        "path": [
+          "createTransaction"
+        ]
+      }
+    ]
+  },
+  "consulta_sin_escritura": {
+    "data": null,
+    "errors": [
+      {
+        "message": "Permiso insuficiente",
+        "locations": [
+          {
+            "line": 3,
+            "column": 3
+          }
+        ],
+        "path": [
+          "createTransaction"
+        ]
+      }
+    ]
+  },
+  "mutacion_ajena": {
+    "data": null,
+    "errors": [
+      {
+        "message": "Cuenta no disponible",
+        "locations": [
+          {
+            "line": 3,
+            "column": 3
+          }
+        ],
+        "path": [
+          "createTransaction"
+        ]
+      }
+    ]
+  }
+}

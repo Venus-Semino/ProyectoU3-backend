@@ -4,3 +4,12 @@ __pycache__/
 *.pyc
 exam.db
 .DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.swp
+*.swo
+*~
+.tmp/
