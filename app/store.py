@@ -5,6 +5,7 @@ from datetime import date
 from decimal import Decimal
 from threading import RLock
 
+from .errors import ValidationError
 from .models import Account, Session, Transaction, TransactionType
 
 
@@ -121,6 +122,7 @@ class Store:
             self.accounts = _seed_accounts()
             self.transactions = _seed_transactions()
             self._next_transaction = 100
+            self._idempotency: dict[tuple[str, str], Transaction] = {}
 
     def get_session(self, token: str) -> Session | None:
         return SESSIONS.get(token)
@@ -155,16 +157,21 @@ class Store:
         idempotency_key: str,
     ) -> Transaction:
         with self._lock:
-            # TODO EXAMEN 3 — IDEMPOTENCIA
-            # Este método ignora la llave y siempre inserta otra transacción.
-            # Debe:
-            #   1. devolver la transacción existente si llave y datos coinciden;
-            #   2. rechazar la llave si ya se usó con datos diferentes;
-            #   3. comprobar y crear dentro de esta misma sección crítica.
-            # Los datos que identifican la operación son cuenta, fecha, tipo e
-            # importe normalizado. Lanza ValidationError importada desde
-            # app.errors: un ValueError no llega al cliente. El mensaje debe
-            # contener la frase "otros datos".
+            account = self.get_account(account_id)
+            if account is None:
+                raise ValidationError("Cuenta no disponible")
+            key = (account.company_id, idempotency_key)
+            existing = self._idempotency.get(key)
+            if existing is not None:
+                if (
+                    existing.account_id,
+                    existing.transaction_date,
+                    existing.transaction_type,
+                    existing.amount,
+                ) != (account_id, transaction_date, transaction_type, amount):
+                    raise ValidationError("La llave ya se utilizó con otros datos")
+                return replace(existing)
+
             transaction = Transaction(
                 id=f"tx-{self._next_transaction}",
                 account_id=account_id,
@@ -175,6 +182,7 @@ class Store:
             )
             self._next_transaction += 1
             self.transactions.append(transaction)
+            self._idempotency[key] = transaction
             return replace(transaction)
 
 
