@@ -48,20 +48,21 @@ def build_financial_series(
     account = get_account_for_session(store, session, account_id)
     transactions = store.list_transactions(account.id)
 
-    # TODO EXAMEN 2 — INVARIANTES DE LA SERIE FINANCIERA
-    # La implementación actual tiene tres defectos intencionales:
-    #   - ignora movimientos activos anteriores al período;
-    #   - incluye movimientos inactivos;
-    #   - omite los días sin movimientos.
-    # El último balance debe coincidir con:
-    # openingBalance + suma de net del período.
     opening_balance = account.opening_balance
     by_day: dict[date, dict[str, Decimal]] = defaultdict(
         lambda: {"income": Decimal("0.00"), "expense": Decimal("0.00")}
     )
 
     for transaction in transactions:
-        if from_date <= transaction.transaction_date <= to_date:
+        if not transaction.is_active:
+            continue
+        if transaction.transaction_date < from_date:
+            opening_balance += (
+                transaction.amount
+                if transaction.transaction_type == "INCOME"
+                else -transaction.amount
+            )
+        elif transaction.transaction_date <= to_date:
             bucket = by_day[transaction.transaction_date]
             if transaction.transaction_type == "INCOME":
                 bucket["income"] += transaction.amount
@@ -70,7 +71,9 @@ def build_financial_series(
 
     balance = opening_balance
     points: list[FinancialPoint] = []
-    for current_date in sorted(by_day):
+    # Iterate the inclusive number of days without incrementing date.max.
+    for offset in range((to_date - from_date).days + 1):
+        current_date = from_date + timedelta(days=offset)
         income = by_day[current_date]["income"]
         expense = by_day[current_date]["expense"]
         net = income - expense
@@ -117,7 +120,7 @@ def create_transaction(
     except InvalidOperation as error:
         raise ValidationError("Importe inválido") from error
 
-    if amount <= 0 or amount.as_tuple().exponent < -2:
+    if not amount.is_finite() or amount <= 0 or amount.as_tuple().exponent < -2:
         raise ValidationError("El importe debe ser positivo y tener máximo dos decimales")
     if not idempotency_key.strip():
         raise ValidationError("La llave de idempotencia es obligatoria")
