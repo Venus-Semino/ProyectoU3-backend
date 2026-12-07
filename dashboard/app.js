@@ -96,11 +96,16 @@ function formatMoney(value) {
   }).format(Number(value));
 }
 
+// One generation covers account loading and financial queries across sessions.
+let latestRequest = 0;
+
 async function loadAccounts() {
+  const requestId = ++latestRequest;
   setStatus("Cargando cuentas…");
   elements.account.innerHTML = "";
   try {
     const data = await graphql(ACCOUNTS_QUERY);
+    if (requestId !== latestRequest) return;
     for (const account of data.accounts) {
       const option = document.createElement("option");
       option.value = account.id;
@@ -113,12 +118,14 @@ async function loadAccounts() {
     }
     await loadSeries();
   } catch (error) {
+    if (requestId !== latestRequest || error.name === "AbortError") return;
     setStatus(error.message, true);
     clearDashboard();
   }
 }
 
 async function loadSeries() {
+  const requestId = ++latestRequest;
   if (!elements.account.value) return;
   const requestedAccount = elements.account.value;
   const requestedFrom = elements.fromDate.value;
@@ -134,13 +141,11 @@ async function loadSeries() {
       delayMs,
     });
 
-    // TODO EXAMEN 4 — RESPUESTAS FUERA DE ORDEN
-    // Si una petición lenta termina después que otra más reciente, este código
-    // pinta datos obsoletos. Implementa una estrategia y explica en README.md
-    // por qué elegiste AbortController, un número de secuencia u otra opción.
+    if (requestId !== latestRequest) return;
     renderSeries(data.accountFinancialSeries);
     setStatus(`Actualizado: ${data.accountFinancialSeries.accountName}.`);
   } catch (error) {
+    if (requestId !== latestRequest || error.name === "AbortError") return;
     setStatus(error.message, true);
     clearDashboard();
   }
