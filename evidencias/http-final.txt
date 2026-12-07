@@ -1,0 +1,5 @@
+/: HTTP 200; text/html; charset=utf-8
+/graphql: HTTP 200; text/html; charset=utf-8
+/health: HTTP 200; application/json
+/static/app.js: HTTP 200; text/javascript; charset=utf-8
+/static/styles.css: HTTP 200; text/css; charset=utf-8
