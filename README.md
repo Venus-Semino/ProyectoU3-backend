@@ -19,7 +19,7 @@ Resultado inicial real: **8 failed, 4 passed, 3 skipped**, con un aviso de depre
 
 Orden seleccionado: seguridad centralizada, cálculo financiero, idempotencia atómica, control de respuestas asíncronas, tres pruebas adicionales y documentación final. Primero se protege la cuenta para no calcular ni escribir datos de otra empresa. Se descarta corregir solo el aspecto de la gráfica: las respuestas GraphQL también están equivocadas. La evidencia inicial queda conservada para comparar con el resultado final.
 
-Entorno: Arch Linux, Python 3.14.10. Las dependencias se instalaron en .venv; no se realizaron instalaciones globales. GitHub CLI no estaba instalado; una copia temporal en /tmp confirmó que no existe sesión autenticada. origin apunta al repositorio solicitado y upstream conserva el del profesor, con push deshabilitado. Publicación pendiente de autenticación de Venus-Semino.
+Entorno: Arch Linux, Python 3.14.10. Las dependencias se instalaron en .venv; no se realizaron instalaciones globales. La autenticación de GitHub se verificó con la cuenta Venus-Semino y el proyecto está publicado en su repositorio público. origin apunta a ProyectoU3-backend y upstream conserva el repositorio del profesor, con push deshabilitado.
 
 ## Instalación y ejecución
 
@@ -37,7 +37,7 @@ uvicorn app.main:app --reload
 
 Dashboard: http://127.0.0.1:8000. GraphiQL: http://127.0.0.1:8000/graphql. Comprobación del servidor: http://127.0.0.1:8000/health. Si el puerto está ocupado, usar `uvicorn app.main:app --reload --port 8001` y cambiar el puerto en las URL. No se requieren Docker, base de datos ni variables de ambiente.
 
-En esta carpeta de trabajo el repositorio está dentro de `proyecto-base/`: entrar ahí antes de activar `.venv`. Una vez publicado, el clon anterior deja directamente la raíz correcta.
+Los comandos anteriores se ejecutan desde la raíz del repositorio clonado, donde están `app/`, `dashboard/`, `tests/` y `requirements.txt`.
 
 En el panel Headers de GraphiQL se puede agregar:
 
@@ -183,14 +183,18 @@ Prueba manual equivalente: seleccionar Ana y Banco; período 1–7 de noviembre 
 
 Se utilizó Codex para leer los requisitos, reproducir fallas, implementar correcciones, escribir pruebas adicionales, ejecutar GraphQL y Playwright, registrar evidencias y redactar este README. Durante la revisión se ajustó el contador para que pulsar Actualizar sin una cuenta seleccionada no invalide una carga de cuentas pendiente. También se agregó el rechazo de Decimal no finito al revisar la validación monetaria. No se atribuyen estas verificaciones automatizadas a la estudiante.
 
-Las invariantes se comprobaron con pytest, respuestas reales del servidor y comparaciones del DOM antes y después de respuestas antiguas. La estudiante debe revisar el diff, ejecutar personalmente el proyecto, repetir la prueba asíncrona, comprender el alcance del bloqueo y de los permisos, y poder explicar por qué Decimal y la idempotencia preservan las reglas. También debe comprobar el acceso público al repositorio una vez publicada la entrega y enviar el enlace y commit al docente por el medio indicado. Ese envío no se ha realizado desde Codex.
+Las invariantes se comprobaron con pytest, respuestas reales del servidor y comparaciones del DOM antes y después de respuestas antiguas. La estudiante debe revisar el diff, ejecutar personalmente el proyecto, repetir la prueba asíncrona, comprender el alcance del bloqueo y de los permisos, y poder explicar por qué Decimal y la idempotencia preservan las reglas. El acceso público al repositorio ya se verificó sin autenticación; la estudiante debe enviar el enlace y el identificador del último commit de main al docente por el medio indicado. Ese envío no se ha realizado desde Codex.
 
 ## Verificación de entrega y estado de publicación
 
-Se extrajo el commit a una carpeta limpia en `/tmp`, se creó otro entorno virtual y se instalaron únicamente las dependencias de `requirements.txt`. Resultado: **15 passed, 1 warning**. [Salida de copia limpia](evidencias/pytest-copia-limpia.txt). Las rutas `/`, `/graphql`, `/health` y los recursos estáticos respondieron HTTP 200: [registro HTTP](evidencias/http-final.txt).
+Se extrajo el commit a una carpeta temporal limpia, se creó otro entorno virtual y se instalaron únicamente las dependencias de `requirements.txt`. Resultado: **15 passed, 1 warning**. [Salida de copia limpia](evidencias/pytest-copia-limpia.txt). Las rutas `/`, `/graphql`, `/health` y los recursos estáticos respondieron HTTP 200: [registro HTTP](evidencias/http-final.txt).
 
 Se revisó el diff, se comprobó la sintaxis JavaScript con `node --check`, se verificó que los 22 archivos originales existen y que `tests/test_visible.py` coincide con el commit original. `.gitignore` excluye el entorno virtual, cachés, variables de ambiente, llaves privadas y temporales del editor. La búsqueda de patrones de credenciales reales en los archivos de texto versionados no encontró coincidencias; los tokens de demostración son los originales del examen.
 
 La primera repetición adicional del navegador encontró el saldo aumentado por el doble envío anterior; se reinició el servidor y se ejecutó nuevamente contra datos limpios. Esta distinción es necesaria para reproducir la evidencia y no implica cambiar la semilla.
 
-Destino solicitado: https://github.com/Venus-Semino/ProyectoU3-backend, rama `main`. **Publicación pendiente:** GitHub CLI informa que no hay sesión iniciada y la consulta pública al repositorio devuelve 404 (puede no existir o ser privado). No se creó ni se confirmó un repositorio público; tampoco se realizó push ni se confirmó igualdad con un commit remoto. Se requiere autenticar la cuenta `Venus-Semino` mediante GitHub CLI para completar ese paso. El historial local y los commits descriptivos están listos, con origin configurado al destino y upstream al profesor; no se hizo force push ni se envió al profesor.
+**Publicación completada:** [Venus-Semino/ProyectoU3-backend](https://github.com/Venus-Semino/ProyectoU3-backend) es público y su rama principal es `main`. Se publicaron todos los commits y evidencias, y se verificó el acceso sin autenticación con respuesta HTTP 200.
+
+El commit de entrega validado `1a1c01fa0295fa3dbbbd4bd7d7846deb0ad12df5` coincidió entre el repositorio local y el remoto al publicarlo. La actualización documental final de este README se entrega en un commit posterior sobre main; conserva el código, las pruebas y las evidencias de ese commit validado. El identificador vigente puede consultarse en el [historial de main](https://github.com/Venus-Semino/ProyectoU3-backend/commits/main).
+
+origin apunta al repositorio de Venus-Semino y upstream conserva el del profesor con push deshabilitado. La publicación se realizó sin force push y sin enviar cambios al repositorio del profesor.
